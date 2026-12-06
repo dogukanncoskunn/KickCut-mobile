@@ -33,14 +33,16 @@ in an editor. Same screens, same controls, same engine behaviour as the
 ## What it sends, and what it keeps
 
 No accounts, no analytics, no telemetry, no crash reporting, no ads. The app
-talks to exactly three hosts, all Kick's own - measured on a release build
-through a logging proxy, and nothing at all while it sits idle:
+talks only to Kick's own hosts, and to nothing at all while it sits idle.
+0.1.0 was measured through a logging proxy; in 0.1.1 the broadcast list moved
+to `web.kick.com` because Kick moved it there:
 
 | Host | Why |
 |---|---|
-| `kick.com` | broadcast list and VOD metadata |
-| `images.kick.com` | broadcast thumbnails |
+| `kick.com` | channel lookup (name to id) |
+| `web.kick.com` | broadcast list, VOD metadata and thumbnails |
 | `stream.kick.com` | the playlists and the video segments |
+| `images.kick.com` | older thumbnails, where Kick still links them |
 
 It asks for four permissions: the internet, a foreground service so a download
 survives the screen turning off, the notification that shows its progress, and

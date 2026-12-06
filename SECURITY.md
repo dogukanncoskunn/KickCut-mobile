@@ -8,7 +8,7 @@ means concretely, how it is checked, and how to report a problem.
 
 | Promise | How it is kept | How it is checked |
 |---|---|---|
-| Talks only to Kick | The only hosts in the code are `kick.com`, `images.kick.com`, `stream.kick.com` | CI greps the source for any other host; a release build was run through a logging proxy and connected to those three and nothing else |
+| Talks only to Kick | The only hosts in the code are `kick.com`, `web.kick.com`, `stream.kick.com` (plus `images.kick.com`, allowed for thumbnails Kick links there) | CI greps the source for any other host; the 0.1.0 release build was run through a logging proxy and connected to Kick's hosts and nothing else |
 | Sends nothing while idle | No timers talk to anything except the channel refresh you asked for | Release build left open for 60 s after launch and 90 s after a download: zero bytes on the app's network counter |
 | No tracking of any kind | No analytics, crash reporting, ads or update SDKs | CI scans the release APK's bytecode for known tracker packages |
 | Minimal permissions | Internet, a foreground service for downloads, its notification | CI fails if the release APK asks for anything else |

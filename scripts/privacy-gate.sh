@@ -38,7 +38,7 @@ found="$(cat "$tmp"/classes*.dex | grep -a -o -E "L($TRACKERS)/" | sort -u || tr
 rm -rf "$tmp"
 
 # 4. The source names only Kick's hosts.
-HOSTS='^(kick\.com|stream\.kick\.com|images\.kick\.com|schemas\.android\.com)$'
+HOSTS='^(kick\.com|web\.kick\.com|stream\.kick\.com|images\.kick\.com|schemas\.android\.com)$'
 hosts="$(grep -r -h -o -E 'https?://[a-zA-Z0-9.-]+' src modules/kickcut-engine/android/src/main \
   | sed -E 's#https?://##' | sort -u | grep -v -E "$HOSTS" || true)"
 [ -z "$hosts" ] && ok "source only names Kick hosts" || bad "unexpected hosts in source: $hosts"
