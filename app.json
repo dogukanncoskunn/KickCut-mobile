@@ -2,13 +2,14 @@
   "expo": {
     "name": "KickCut",
     "slug": "kickcut-mobile",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0c110f",
     "android": {
       "package": "com.unsatisfied0.kickcut",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#08e800",
         "foregroundImage": "./assets/android-icon-foreground.png",
