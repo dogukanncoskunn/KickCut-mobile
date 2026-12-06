@@ -12,6 +12,9 @@ import java.io.FileOutputStream
  *   audio drift of about nine seconds over three hours.
  * - `-bsf:a aac_adtstoasc` converts ADTS framing to what MP4 expects.
  * - `-movflags +faststart` puts the index at the front.
+ * - `-dts_delta_threshold 1` closes the timestamp gap a dropped broadcast
+ *   leaves. ffmpeg's default only closes jumps over ten seconds; a shorter one
+ *   was copied in as a frozen picture with the audio running early after it.
  * - Nothing rewrites timestamps. The tests pin all of this.
  */
 
@@ -53,6 +56,8 @@ object Mux {
 
     // Input-side seek on a single continuous stream: jump to a keyframe and
     // copy from there, rather than re-stamping the part that is kept.
+    // Close a dropped-broadcast gap instead of copying it in. Input option.
+    args += listOf("-dts_delta_threshold", "1")
     if (request.trimOffset > 0.05) {
       args += listOf("-ss", f3(request.trimOffset))
     }

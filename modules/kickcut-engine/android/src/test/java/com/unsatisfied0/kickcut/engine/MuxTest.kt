@@ -41,6 +41,16 @@ class MuxTest {
     }
   }
 
+  @Test fun a_dropped_broadcast_gap_is_closed_before_the_input() {
+    for (mode in listOf(MuxMode.Copy, MuxMode.Reencode)) {
+      val args = argsOf(mode, 1.3)
+      val flag = args.indexOf("-dts_delta_threshold")
+      assertTrue("threshold missing in $mode mode", flag >= 0)
+      assertEquals("1", args[flag + 1])
+      assertTrue("an input option must precede -i", flag < args.indexOf("-i"))
+    }
+  }
+
   @Test fun the_input_is_a_single_joined_stream() {
     val args = argsOf(MuxMode.Copy, 0.0)
     assertFalse("concat demuxer is back", args.contains("concat"))
